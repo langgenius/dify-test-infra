@@ -5,12 +5,20 @@
   "python": "3.12",
   "samples": [
     {
-      "event": "pull_request",
-      "head_sha": "c0e063256950c2f4b266f74ccef36b86d8c96131",
+      "event": "merge_group",
+      "head_sha": "675b6da2c933605a1a103350178f8af1ec876a04",
+      "merged_at": "2026-12-02T08:28:05Z",
+      "pull_request": 47079,
+      "run_id": 46840423041,
+      "run_started_at": "2026-12-02T08:20:46Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "f6aabb9e404115e3c6d759dc3a1381d126c2fb10",
       "merged_at": "2026-12-02T08:23:00Z",
       "pull_request": 46551,
-      "run_id": 46837914149,
-      "run_started_at": "2026-12-02T08:03:59Z"
+      "run_id": 46839648021,
+      "run_started_at": "2026-12-02T08:15:35Z"
     },
     {
       "event": "merge_group",
@@ -35,17 +43,9 @@
       "pull_request": 47462,
       "run_id": 46801068699,
       "run_started_at": "2026-12-02T03:14:17Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "c96e4e80360a4247b9d00e13f4c46e1731c3131a",
-      "merged_at": "2026-12-02T03:18:23Z",
-      "pull_request": 47585,
-      "run_id": 46800667248,
-      "run_started_at": "2026-12-02T03:11:05Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-02T08:24:22.392404+00:00"
+  "updated_at": "2026-12-02T09:21:01.350165+00:00"
 }
