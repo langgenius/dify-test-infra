@@ -6,6 +6,30 @@
   "samples": [
     {
       "event": "merge_group",
+      "head_sha": "6eb0e834c936c8bb6f7e91fdf169afd4c31f8422",
+      "merged_at": "2026-12-04T08:43:34Z",
+      "pull_request": 47770,
+      "run_id": 47298958118,
+      "run_started_at": "2026-12-04T08:36:05Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "3441b0db7be2869a8f60ccc322006a93c955353c",
+      "merged_at": "2026-12-04T08:30:44Z",
+      "pull_request": 47764,
+      "run_id": 47297029171,
+      "run_started_at": "2026-12-04T08:22:53Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "3ba0e701383a66e2e35f04b9651547cf27a1f003",
+      "merged_at": "2026-12-04T08:30:26Z",
+      "pull_request": 47690,
+      "run_id": 47297025642,
+      "run_started_at": "2026-12-04T08:22:52Z"
+    },
+    {
+      "event": "merge_group",
       "head_sha": "9af60816e1679ab34ff291185922815c800fe9ce",
       "merged_at": "2026-12-04T07:57:32Z",
       "pull_request": 47806,
@@ -19,33 +43,9 @@
       "pull_request": 47799,
       "run_id": 47291373413,
       "run_started_at": "2026-12-04T07:42:25Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "e1f9b7c2fa957ac8ba30fa6de4ce4461fee6e7a9",
-      "merged_at": "2026-12-04T07:33:33Z",
-      "pull_request": 47801,
-      "run_id": 47289099167,
-      "run_started_at": "2026-12-04T07:25:37Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "8265d479e07a1b29c295a79565c809cb21e5f90f",
-      "merged_at": "2026-12-04T07:20:27Z",
-      "pull_request": 47418,
-      "run_id": 47287354417,
-      "run_started_at": "2026-12-04T07:12:35Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "eab9a8b451520b8aa7f6ca77aa6e54ef9ced5497",
-      "merged_at": "2026-12-04T06:18:03Z",
-      "pull_request": 47022,
-      "run_id": 47279235673,
-      "run_started_at": "2026-12-04T06:10:14Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-04T08:17:35.754927+00:00"
+  "updated_at": "2026-12-04T09:15:39.490007+00:00"
 }
