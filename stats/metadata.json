@@ -6,6 +6,14 @@
   "samples": [
     {
       "event": "merge_group",
+      "head_sha": "e14d04e0df9ae445848e71fe04c526f3cdff703d",
+      "merged_at": "2026-12-10T05:10:11Z",
+      "pull_request": 48193,
+      "run_id": 48476302072,
+      "run_started_at": "2026-12-10T05:01:06Z"
+    },
+    {
+      "event": "merge_group",
       "head_sha": "0f9fe1572b6cf4640128793d97523cdf62b26d6c",
       "merged_at": "2026-12-10T04:18:17Z",
       "pull_request": 48191,
@@ -35,17 +43,9 @@
       "pull_request": 48032,
       "run_id": 48454731707,
       "run_started_at": "2026-12-10T02:13:25Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "1ece4bafb4d206f680f2556b00cdc1ed807c8b10",
-      "merged_at": "2026-12-10T02:18:48Z",
-      "pull_request": 48163,
-      "run_id": 48454199796,
-      "run_started_at": "2026-12-10T02:09:25Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-10T04:18:56.927760+00:00"
+  "updated_at": "2026-12-10T05:17:23.737933+00:00"
 }
