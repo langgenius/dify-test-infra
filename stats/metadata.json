@@ -6,30 +6,46 @@
   "samples": [
     {
       "event": "merge_group",
-      "head_sha": "c7cae3b42736d2bd50c19117a90cbadd1e35f114",
-      "merged_at": "2026-12-11T01:11:44Z",
-      "pull_request": 48256,
-      "run_id": 48686728006,
-      "run_started_at": "2026-12-11T01:01:56Z"
+      "head_sha": "e9df8d72587aefe6852a391c5a71e34bb11eb005",
+      "merged_at": "2026-12-11T06:10:48Z",
+      "pull_request": 47836,
+      "run_id": 48725106423,
+      "run_started_at": "2026-12-11T06:01:50Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "2fa75e27ed380ae01eec69dad757e8ab8716c94c",
-      "merged_at": "2026-12-11T00:07:14Z",
-      "pull_request": 48320,
-      "run_id": 48677040085,
-      "run_started_at": "2026-12-10T23:56:08Z"
+      "head_sha": "ff83f8311b4c49b9f092e5f8d9b4dae06c9e0845",
+      "merged_at": "2026-12-11T06:01:47Z",
+      "pull_request": 47498,
+      "run_id": 48723879554,
+      "run_started_at": "2026-12-11T05:52:00Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "6d09b47bc3b3afe01212f7e0471a844297d41630",
-      "merged_at": "2026-12-10T09:50:43Z",
-      "pull_request": 48251,
-      "run_id": 48516681094,
-      "run_started_at": "2026-12-10T09:38:50Z"
+      "head_sha": "94089b6a7c9ade12f575dcd17bb91ba5ebdc955c",
+      "merged_at": "2026-12-11T05:49:25Z",
+      "pull_request": 47844,
+      "run_id": 48722370763,
+      "run_started_at": "2026-12-11T05:40:00Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "8117b12ae53f46124326169658fd20671459897c",
+      "merged_at": "2026-12-11T05:47:46Z",
+      "pull_request": 48246,
+      "run_id": 48722188996,
+      "run_started_at": "2026-12-11T05:38:31Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "483338cd724df256a532db786889d0e359ee1460",
+      "merged_at": "2026-12-11T05:39:56Z",
+      "pull_request": 48231,
+      "run_id": 48721206846,
+      "run_started_at": "2026-12-11T05:30:40Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-11T05:17:29.908571+00:00"
+  "updated_at": "2026-12-11T06:26:37.886805+00:00"
 }
