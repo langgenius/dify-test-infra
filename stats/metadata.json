@@ -27,25 +27,9 @@
       "pull_request": 48251,
       "run_id": 48516681094,
       "run_started_at": "2026-12-10T09:38:50Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "1d8c2b6c37bbc768ae22ac794b05f3adb91b2b53",
-      "merged_at": "2026-12-10T09:26:28Z",
-      "pull_request": 46980,
-      "run_id": 48512414590,
-      "run_started_at": "2026-12-10T09:13:59Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "678f1a4fc22f21cc687d4a0d2a3ae88d683017d1",
-      "merged_at": "2026-12-10T09:00:13Z",
-      "pull_request": 48236,
-      "run_id": 48508525958,
-      "run_started_at": "2026-12-10T08:50:51Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-11T01:20:20.935912+00:00"
+  "updated_at": "2026-12-11T05:17:29.908571+00:00"
 }
