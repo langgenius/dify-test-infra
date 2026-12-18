@@ -6,6 +6,22 @@
   "samples": [
     {
       "event": "merge_group",
+      "head_sha": "5082a08ea66a3b56cc9eb7fae1272e64ee91e1ef",
+      "merged_at": "2026-12-18T07:21:15Z",
+      "pull_request": 48538,
+      "run_id": 50246038853,
+      "run_started_at": "2026-12-18T07:11:25Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "b0184960cf020c3e5d3ff284e8adc033e65bfd0f",
+      "merged_at": "2026-12-18T07:21:15Z",
+      "pull_request": 48671,
+      "run_id": 50245961989,
+      "run_started_at": "2026-12-18T07:10:51Z"
+    },
+    {
+      "event": "merge_group",
       "head_sha": "686fc20e926f4806f52b2e5d9b54c66891bd2e64",
       "merged_at": "2026-12-18T06:33:26Z",
       "pull_request": 48774,
@@ -27,25 +43,9 @@
       "pull_request": 48524,
       "run_id": 50234094885,
       "run_started_at": "2026-12-18T05:41:03Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "f4e25f56c7c2697931230011fb3c550b3bf85069",
-      "merged_at": "2026-12-18T05:11:10Z",
-      "pull_request": 48828,
-      "run_id": 50228814357,
-      "run_started_at": "2026-12-18T05:00:09Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "5aebcfc86c9fd4652580694d14751dfc77312a16",
-      "merged_at": "2026-12-18T04:47:37Z",
-      "pull_request": 48582,
-      "run_id": 50226251352,
-      "run_started_at": "2026-12-18T04:39:09Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-18T07:13:42.486320+00:00"
+  "updated_at": "2026-12-18T08:15:34.225749+00:00"
 }
