@@ -5,6 +5,14 @@
   "python": "3.12",
   "samples": [
     {
+      "event": "pull_request",
+      "head_sha": "37590f781e1d2182d8674383670fb92963b408ed",
+      "merged_at": "2026-12-18T01:36:18Z",
+      "pull_request": 48699,
+      "run_id": 50199333906,
+      "run_started_at": "2026-12-18T01:13:47Z"
+    },
+    {
       "event": "merge_group",
       "head_sha": "69bdb48323e0059e03df211480e3ea26dfa2b0f1",
       "merged_at": "2026-12-17T19:14:44Z",
@@ -35,17 +43,9 @@
       "pull_request": 48641,
       "run_id": 50002984809,
       "run_started_at": "2026-12-17T07:41:37Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "75237553065ae5e9924c4c69858e8850d7bf4d18",
-      "merged_at": "2026-12-17T07:24:05Z",
-      "pull_request": 48680,
-      "run_id": 49998874624,
-      "run_started_at": "2026-12-17T07:14:13Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-17T20:12:20.986976+00:00"
+  "updated_at": "2026-12-18T02:16:05.637564+00:00"
 }
