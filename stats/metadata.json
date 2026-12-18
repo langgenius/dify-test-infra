@@ -5,6 +5,30 @@
   "python": "3.12",
   "samples": [
     {
+      "event": "merge_group",
+      "head_sha": "f1d1c35cc423c977eb15a2a7a13acfad7308522f",
+      "merged_at": "2026-12-18T03:28:18Z",
+      "pull_request": 48771,
+      "run_id": 50216102702,
+      "run_started_at": "2026-12-18T03:18:13Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "70fbf70a449aa109586928262467b69f974b2461",
+      "merged_at": "2026-12-18T03:28:18Z",
+      "pull_request": 48772,
+      "run_id": 50216057059,
+      "run_started_at": "2026-12-18T03:17:52Z"
+    },
+    {
+      "event": "merge_group",
+      "head_sha": "87339a6af178e08f154754998ce5553da82bde76",
+      "merged_at": "2026-12-18T03:27:28Z",
+      "pull_request": 48801,
+      "run_id": 50215938114,
+      "run_started_at": "2026-12-18T03:16:57Z"
+    },
+    {
       "event": "pull_request",
       "head_sha": "37590f781e1d2182d8674383670fb92963b408ed",
       "merged_at": "2026-12-18T01:36:18Z",
@@ -19,33 +43,9 @@
       "pull_request": 48753,
       "run_id": 50131780345,
       "run_started_at": "2026-12-17T18:55:16Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "809df2ac454857e636b3f005dc8dd7c487ae8d9a",
-      "merged_at": "2026-12-17T09:02:07Z",
-      "pull_request": 47378,
-      "run_id": 50014521183,
-      "run_started_at": "2026-12-17T08:52:54Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "0957e9787b68cb325640ba387f818c3ba555db82",
-      "merged_at": "2026-12-17T09:01:13Z",
-      "pull_request": 48738,
-      "run_id": 50014357674,
-      "run_started_at": "2026-12-17T08:51:56Z"
-    },
-    {
-      "event": "merge_group",
-      "head_sha": "2a854d36d99083475b885ab8b98b5be4c9b33264",
-      "merged_at": "2026-12-17T07:51:37Z",
-      "pull_request": 48641,
-      "run_id": 50002984809,
-      "run_started_at": "2026-12-17T07:41:37Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-18T02:16:05.637564+00:00"
+  "updated_at": "2026-12-18T04:14:04.193385+00:00"
 }
