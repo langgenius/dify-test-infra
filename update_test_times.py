@@ -8,6 +8,7 @@ import argparse
 import io
 import json
 import math
+import re
 import subprocess
 import zipfile
 from datetime import datetime, timezone
@@ -16,6 +17,8 @@ from urllib.parse import urlencode
 
 SOURCE = "langgenius/dify"
 MAX_BYTES = 2 * 1024 * 1024
+# Each suite is sharded on its own. A declared layout is complete only with all of them.
+SUITES = ("controllers", "unit")
 
 
 def api(path):
@@ -42,19 +45,40 @@ def read_observation(archive, shard):
     return data
 
 
-def run_observation(run_id):
-    artifacts = api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+def complete_timing_artifacts(artifacts):
+    """Require every declared shard of every suite, while accepting legacy two-shard runs."""
     selected = {}
     for artifact in artifacts:
-        if not artifact["expired"]:
-            name = artifact["name"]
+        name = artifact["name"]
+        if re.match(r"api-[a-z]+-durations-", name):
             if name not in selected or artifact["id"] > selected[name]["id"]:
                 selected[name] = artifact
-    if any(f"api-unit-durations-{shard}" not in selected for shard in (1, 2)):
+    shards = {}
+    for name, artifact in selected.items():
+        match = re.fullmatch(r"api-([a-z]+)-durations-([1-9][0-9]*)(?:-of-([1-9][0-9]*))?", name)
+        if match is None or artifact["expired"]:
+            return None
+        suite, index, total = match.groups()
+        shards.setdefault((suite, total and int(total)), {})[int(index)] = artifact
+    # Anything else, such as two counts for a suite, cannot come from one workflow run.
+    layout = sorted((suite, total is not None) for suite, total in shards)
+    if layout not in ([("unit", False)], [(suite, True) for suite in SUITES]):
+        return None
+    complete = []
+    for (_, total), found in shards.items():
+        if len(found) != (total or 2) or max(found) != (total or 2):
+            return None
+        complete.extend(sorted(found.items()))
+    return complete
+
+
+def run_observation(run_id):
+    artifacts = api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+    complete = complete_timing_artifacts(artifacts)
+    if complete is None:
         return None
     combined = {}
-    for shard in (1, 2):
-        artifact = selected[f"api-unit-durations-{shard}"]
+    for shard, artifact in complete:
         archive = subprocess.check_output(["gh", "api", f"repos/{SOURCE}/actions/artifacts/{artifact['id']}/zip"])
         for name, seconds in read_observation(archive, shard).items():
             combined[name] = combined.get(name, 0.0) + seconds

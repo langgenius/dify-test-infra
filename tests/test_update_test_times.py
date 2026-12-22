@@ -14,6 +14,12 @@ def archive(data, name='durations-1.json'):
     return stream.getvalue()
 
 
+def declared(unit=3, controllers=2):
+    names = [f'api-unit-durations-{i}-of-{unit}' for i in range(1, unit + 1)]
+    names += [f'api-controllers-durations-{i}-of-{controllers}' for i in range(1, controllers + 1)]
+    return [{'id': i, 'name': name, 'expired': False} for i, name in enumerate(names, 1)]
+
+
 class TimingTests(unittest.TestCase):
     def test_only_known_json_member_is_read(self):
         self.assertEqual(stats.read_observation(archive({'api/tests/test_a.py': 2}), 1), {'api/tests/test_a.py': 2})
@@ -49,6 +55,66 @@ class TimingTests(unittest.TestCase):
         ) as download:
             self.assertEqual(stats.run_observation(123), {'api/test.py': 5})
             self.assertIn('/artifacts/2/zip', download.call_args_list[0].args[0][-1])
+
+    def test_declared_shards_of_both_suites_are_combined(self):
+        observations = [
+            archive({'api/test.py': 2}),
+            archive({'api/test.py': 3}, 'durations-2.json'),
+            archive({'api/tests/unit_tests/controllers/test_route.py': 7}),
+        ]
+        with patch.object(stats, 'api', return_value={'artifacts': declared(2, 1)}), patch.object(
+            stats.subprocess, 'check_output', side_effect=observations
+        ):
+            self.assertEqual(stats.run_observation(123), {
+                'api/test.py': 5, 'api/tests/unit_tests/controllers/test_route.py': 7,
+            })
+
+    def test_any_missing_or_expired_declared_shard_rejects_the_whole_run(self):
+        for index, artifact in enumerate(declared()):
+            rest = [other for other in declared() if other != artifact]
+            for artifacts in (rest, rest + [{**artifact, 'expired': True}]):
+                with self.subTest(index=index, count=len(artifacts)), patch.object(
+                    stats, 'api', return_value={'artifacts': artifacts}
+                ), patch.object(stats.subprocess, 'check_output') as download:
+                    self.assertIsNone(stats.run_observation(123))
+                    download.assert_not_called()
+
+    def test_inconsistent_or_invalid_layouts_are_not_accepted(self):
+        controllers = ['controllers-durations-1-of-1']
+        names = [
+            ['unit-durations-1-of-1'],
+            controllers,
+            controllers + ['unit-durations-1', 'unit-durations-2'],
+            controllers + ['unit-durations-1-of-2', 'unit-durations-2-of-3', 'unit-durations-3-of-3'],
+            controllers + ['unit-durations-1-of-2', 'unit-durations-3-of-2'],
+            controllers + ['unit-durations-0-of-2', 'unit-durations-1-of-2'],
+            controllers + ['unit-durations-1-of-0'],
+            controllers + ['unit-durations-01-of-1'],
+            controllers + ['unit-durations-1-of-999999999999'],
+            controllers + ['unit-durations-1-of-1', 'unit-durations-broken'],
+            controllers + ['unit-durations-1-of-1', 'other-durations-1-of-1'],
+            ['unit-durations-1', 'unit-durations-2', 'unit-durations-3'],
+        ]
+        for suffixes in names:
+            artifacts = [
+                {'id': i, 'name': f'api-{suffix}', 'expired': False} for i, suffix in enumerate(suffixes)
+            ]
+            with self.subTest(suffixes=suffixes):
+                self.assertIsNone(stats.complete_timing_artifacts(artifacts))
+
+    def test_each_suite_has_its_own_shard_count(self):
+        for unit, controllers in ((1, 1), (3, 3), (2, 4)):
+            artifacts = declared(unit, controllers)
+            unrelated = {'id': 99, 'name': 'api-test-plan', 'expired': False}
+            with self.subTest(unit=unit, controllers=controllers):
+                selected = stats.complete_timing_artifacts([unrelated, *reversed(artifacts)])
+                self.assertCountEqual([artifact['name'] for _, artifact in selected], [a['name'] for a in artifacts])
+
+    def test_newest_artifact_is_required_even_when_expired(self):
+        old, controllers = declared(1, 1)
+        newest = {**old, 'id': 99}
+        self.assertIn((1, newest), stats.complete_timing_artifacts([newest, old, controllers]))
+        self.assertIsNone(stats.complete_timing_artifacts([old, controllers, {**newest, 'expired': True}]))
 
     def test_only_merged_prs_with_complete_runs_are_sampled(self):
         prs = [{'number': 1, 'merged_at': None, 'head': {'sha': 'unmerged'}},
