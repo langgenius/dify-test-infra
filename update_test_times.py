@@ -17,6 +17,8 @@ from urllib.parse import urlencode
 
 SOURCE = "langgenius/dify"
 MAX_BYTES = 2 * 1024 * 1024
+# Each suite is sharded on its own. A declared layout is complete only with all of them.
+SUITES = ("controllers", "unit")
 
 
 def api(path):
@@ -44,30 +46,30 @@ def read_observation(archive, shard):
 
 
 def complete_timing_artifacts(artifacts):
-    """Require the declared shard set, while accepting legacy two-shard runs."""
+    """Require every declared shard of every suite, while accepting legacy two-shard runs."""
     selected = {}
     for artifact in artifacts:
         name = artifact["name"]
-        if name.startswith("api-unit-durations-"):
+        if re.match(r"api-[a-z]+-durations-", name):
             if name not in selected or artifact["id"] > selected[name]["id"]:
                 selected[name] = artifact
-    layouts = set()
     shards = {}
     for name, artifact in selected.items():
-        match = re.fullmatch(r"api-unit-durations-([1-9][0-9]*)(?:-of-([1-9][0-9]*))?", name)
+        match = re.fullmatch(r"api-([a-z]+)-durations-([1-9][0-9]*)(?:-of-([1-9][0-9]*))?", name)
         if match is None or artifact["expired"]:
             return None
-        index, declared_total = match.groups()
-        total = int(declared_total) if declared_total else 2
-        layouts.add((declared_total is not None, total))
-        shards[int(index)] = artifact
-    # Mixed layouts/counts cannot be a complete observation from one workflow.
-    if len(layouts) != 1:
+        suite, index, total = match.groups()
+        shards.setdefault((suite, total and int(total)), {})[int(index)] = artifact
+    # Anything else, such as two counts for a suite, cannot come from one workflow run.
+    layout = sorted((suite, total is not None) for suite, total in shards)
+    if layout not in ([("unit", False)], [(suite, True) for suite in SUITES]):
         return None
-    _, total = layouts.pop()
-    if len(shards) != total or sorted(shards) != list(range(1, total + 1)):
-        return None
-    return sorted(shards.items())
+    complete = []
+    for (_, total), found in shards.items():
+        if len(found) != (total or 2) or max(found) != (total or 2):
+            return None
+        complete.extend(sorted(found.items()))
+    return complete
 
 
 def run_observation(run_id):

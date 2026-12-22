@@ -24,11 +24,13 @@ are executed. `metadata.json` records the exact source PRs, events, run times, a
 runs. When no observations are available, the existing baseline is preserved.
 Artifacts currently expire after seven days.
 
-Timing artifacts declare the shard count as `api-unit-durations-<index>-of-<total>`.
-The updater requires every index from 1 through the declared total, rejects mixed
-counts or naming formats, and uses the newest artifact for each name. A missing
-or expired final shard cannot silently produce a partial baseline. Legacy runs
-with exactly `api-unit-durations-1` and `api-unit-durations-2` remain supported.
+Dify shards its unit and controller tests separately. Timing artifacts declare the
+suite and its shard count as `api-unit-durations-<index>-of-<total>` and
+`api-controllers-durations-<index>-of-<total>`. The updater requires both suites with
+every index from 1 through the declared total, rejects mixed counts or naming formats,
+and uses the newest artifact for each name. A missing or expired shard cannot silently
+produce a partial baseline. Legacy runs with exactly `api-unit-durations-1` and
+`api-unit-durations-2`, which have no controller timings, remain supported.
 The JSON member inside each archive stays named `durations-<index>.json`.
 
 The initial baseline is explicitly marked as a bootstrap from validated PR #42593
