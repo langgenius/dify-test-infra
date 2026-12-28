@@ -6,46 +6,46 @@
   "samples": [
     {
       "event": "merge_group",
-      "head_sha": "666641a29ac6aed676c89fedcf9aa6b5b4234723",
-      "merged_at": "2026-12-28T00:32:34Z",
-      "pull_request": 49673,
-      "run_id": 52194912001,
-      "run_started_at": "2026-12-28T00:26:38Z"
+      "head_sha": "9341fa941f57bf226654b4eaf2aa89479e7745ff",
+      "merged_at": "2026-12-28T00:48:09Z",
+      "pull_request": 49682,
+      "run_id": 52196814246,
+      "run_started_at": "2026-12-28T00:42:11Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "cf0641eecb4c5fb4185aa6d101d43dd51adaa386",
-      "merged_at": "2026-12-28T00:32:17Z",
-      "pull_request": 49672,
-      "run_id": 52194909090,
-      "run_started_at": "2026-12-28T00:26:37Z"
+      "head_sha": "d947c16ebc562e84209eb0a5214b8d08ce881545",
+      "merged_at": "2026-12-28T00:47:52Z",
+      "pull_request": 49683,
+      "run_id": 52196752489,
+      "run_started_at": "2026-12-28T00:41:41Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "e902da022ecae076c7ef8ed80a2ae9e67db0b32e",
-      "merged_at": "2026-12-28T00:32:00Z",
-      "pull_request": 49675,
-      "run_id": 52194839685,
-      "run_started_at": "2026-12-28T00:26:02Z"
+      "head_sha": "10606a4a5cf5a003614e395d6c044961cd9ba784",
+      "merged_at": "2026-12-28T00:47:10Z",
+      "pull_request": 49678,
+      "run_id": 52196709560,
+      "run_started_at": "2026-12-28T00:41:19Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "5348562d0ea54623a17467fd95d1a8b557680854",
-      "merged_at": "2026-12-28T00:24:53Z",
-      "pull_request": 49693,
-      "run_id": 52193949963,
-      "run_started_at": "2026-12-28T00:18:46Z"
+      "head_sha": "d0e09e80f718cefe19912afc7db08194d4cac5f8",
+      "merged_at": "2026-12-28T00:42:51Z",
+      "pull_request": 49680,
+      "run_id": 52196117048,
+      "run_started_at": "2026-12-28T00:36:30Z"
     },
     {
       "event": "merge_group",
-      "head_sha": "4fd8186f96db45932345d53c19779404627d54c3",
-      "merged_at": "2026-12-28T00:24:08Z",
-      "pull_request": 49691,
-      "run_id": 52193891717,
-      "run_started_at": "2026-12-28T00:18:17Z"
+      "head_sha": "55d89d5f960a428c9d73499492aa7d512dc62f9b",
+      "merged_at": "2026-12-28T00:33:24Z",
+      "pull_request": 49686,
+      "run_id": 52195007761,
+      "run_started_at": "2026-12-28T00:27:29Z"
     }
   ],
   "schema": 1,
   "source_repository": "langgenius/dify",
-  "updated_at": "2026-12-28T00:32:56.889620+00:00"
+  "updated_at": "2026-12-28T01:13:51.281301+00:00"
 }
